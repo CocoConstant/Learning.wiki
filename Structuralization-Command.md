@@ -76,4 +76,73 @@ fi
 it not work
 ```
 
+## 1.3 nested `if` construct
+Treating that we need testing several conditions can use nested `if-then` construct. For instance, we can use it when we inspect whether some user name and its master directory are existing in `etc/passwd` file.
+**$ cat ./4test.sh**
 
+```bash
+#!/usr/bin/bash
+
+test_user=NoSuchUser
+
+# testing whether it exists
+if grep $test_user /etc/passwd
+then
+        echo "the user $test_user account exists on this system"
+else
+        echo "the user $test_user does not exist on this system"
+        # test its master directory
+        if ls -d /home/$test_user
+        then
+                echo "however $test_user has a directory"
+        fi
+fi
+echo "we are outside the nested if statement"
+```
+
+**$ ./4test.sh**
+
+```bash
+the user NoSuchUser does not exist on this system
+ls: cannot access '/home/NoSuchUser': No such file or directory
+we are outside the nested if statement
+```
+
+There is a question about using nested `if-then` statement that the corns are uneasy to read and logical flow is vague.
+## 1.4 `if-then-elif-then` statement
+
+```bash
+if command1
+then
+    commands
+elif command2
+then
+    more commands
+fi
+```
+
+`elif` statement provides another testing command as analogous as oringal `if` statement. For instance:
+
+**$ cat 5test.sh**
+```bash
+#!/usr/bin/bash
+
+test_user=bio_kang
+
+if grep $test_user /etc/passwd
+then
+        echo "the user $test_user account exists on this system"
+elif ls -d /home/$test_user
+then
+        echo "the user $test_user has a directory"
+fi
+echo "we are outside the nested if statement"
+```
+
+**$ ./5test.sh**
+
+```bash
+bio_kang:x:1000:1000:,,,:/home/bio_kang:/bin/bash
+the user bio_kang account exists on this system
+we are outside the nested if statement
+```
