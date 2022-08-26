@@ -1,7 +1,7 @@
 > These are some records about a small program using `eutils` to install fasta files and my ideas when I confronted frustrations and challenges.
   
 # Analysis
-Our original data is shown in the figure below. It consists of six columns including `Representative`, `Neighbor`, `Host`, `Selected lineage`, `Taxonomy name` and `Segment name` and two lines with annotation information.
+My original data is shown in the figure below. It consists of six columns including `Representative`, `Neighbor`, `Host`, `Selected lineage`, `Taxonomy name` and `Segment name` and two lines annotation information.
 
   
 ![original data](https://user-images.githubusercontent.com/110228235/186876038-2971ca99-e890-447c-b972-bbc5b2c2da2a.png)
@@ -10,7 +10,7 @@ Our original data is shown in the figure below. It consists of six columns inclu
 ***
   
   
-We want to use `eutils` tool to download fasta files of virus. If we download these files one by one manually, we will crazy. Fortunately, these is a library named `requests` in python, which enable we to realize automatically downloading files. However, we need to analyze how to renew url before analyzing how to realize the automatical function.
+I want to use `eutils` tool to download fasta files of virus. If I download these files one by one manually, I will crazy. Fortunately, these is a library named `requests` in python, which enable I to realize automatically downloading files. However, I need to analyze how to renew url before analyzing how to realize the automatical function.
 
   
 The url of each `term` all has noly one discrepancy in the behind `term=` through observation, so the first step is extract the `Neighbor` column from original file.
@@ -20,7 +20,7 @@ The url of each `term` all has noly one discrepancy in the behind `term=` throug
 ***
   
   
-And the url of `term` will generate a XML format information including the id, which can be used to download `fasta` file of virus when the id information added to url. So we need to extract the id from XML format. We can use `BeautifulSoup` to accomplish the step. 
+And the url of `term` will generate a XML format information including the id, which can be used to download `fasta` file of virus when the id information added to url. So I need to extract the id from XML format. We can use `BeautifulSoup` to accomplish the step. 
   
 `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nucleotide&rettype=fasta&id=1193117600`
   
@@ -29,7 +29,7 @@ And the url of `term` will generate a XML format information including the id, w
   
 ***
   
-Lastly, we utilise cycle to accomplish the automatical funtion.
+Lastly, I utilise cycle to accomplish the automatical funtion. The whole through is displayed in here.
 
 
 ***
@@ -52,6 +52,7 @@ The dataframe format data was pretty easy to hand with just using `accession = l
 Extracting url information was unfamilar, finishing which comsume a lot time. I found relevant konwledge form Google and Baidu in order to finish simple sub-function of the automatical function like extracting id from XML data format.
   
 This step is not difficult but need to improve.
+
 
 
 
