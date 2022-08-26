@@ -1,7 +1,15 @@
-> These are some records about a small program using `eutils` to install fasta files and my idea when I confronted frustrations and challenges.
+> These are some records about a small program using `eutils` to install fasta files and my ideas when I confronted frustrations and challenges.
   
 # Analysis
-The url
+Our original data is shown in the figure below. It consists of six columns including `Representative`, `Neighbor`, `Host`, `Selected lineage`, `Taxonomy name` and `Segment name` and two lines with annotation information.
+
+![original data](https://user-images.githubusercontent.com/110228235/186876038-2971ca99-e890-447c-b972-bbc5b2c2da2a.png)
+
+We want to use `eutils` tool to download fasta files of virus. If we download these files one by one manually, we will crazy. Fortunately, these is a library named `requests` in python, which enable we to realize automatically downloading files. However, we need to analyze how to renew url before analyzing how to realize the automatical function.
+
+The url of each `term` all has noly one discrepancy in the behind `term=` through observation
+`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&term=KY549147`
+
 `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nucleotide&rettype=fasta&id=1193117600`
 
 # Process
