@@ -1,15 +1,17 @@
-> There is a program for installing `fasta` files based on its `term` and `id` from ncbi website.   
+> These are some records about a small program using `eutils` to install fasta files and my idea when I confronted frustrations and challenges.
   
-***
+# Analysis
+The url
+`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nucleotide&rettype=fasta&id=1193117600`
 
-Firstly, I processed data with `pandas` in python3.8.8 to get its `Neighbor` column. There are some records about this process that I want to get the `term` from `Neighbor` column and use them to get `fasta` files. The **regular expression (RegExp)** emerged in my mind firstly, however, I just konwn using RegExp on `Linux` environment with `grep` and resulted in this idea died on the vine. But I don't have better methods to solve this problem. Fortunately, my colleagues zirui provided a good approach for me.  
+# Process
+Firstly, I processed data with `pandas` to get its `Neighbor` column from original file 'taxid10239.nbr'. There are some records about this process that I want to get the `term` from `Neighbor` column and use them to get `fasta` files. The **regular expression (RegExp)** emerged in my mind firstly, however, I just konwn using RegExp on `Linux` environment with `grep` and resulted in this idea died on the vine. But I don't have better methods to solve this problem. Fortunately, my colleagues zirui provided a good approach for me.  
     
 I used `data = pd.read_table('taxid10239.nbr')`, which resuled in the data including annotation information that limited the data process. zirui told me that you can use the `comment` parameters of `pd.read_table()`, which can filter the line start with specified characters like `#`. So it became ideal format after using below codes.
  ```
 data = pd.read_table('taxid10239.nbr', comment='#', header=None, names=["Representative","Neighbor","Host","Selected lineage","Taxonomy name","Segment name"])
 ```
 
-***
 
 
 
