@@ -15,33 +15,8 @@ Using the searching URL to get id information constructs downloading URL like un
 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nucleotide&rettype=fasta&id=1193117600
 ``` 
   
-However, there are some question I worried. Firstly, I don't know how to sure the integrality of each downloading data. Secondly, checking its
-
-***
-***
+However, there are some question I worried. Firstly, I don't know how to sure the integrality of each downloading data. Secondly, if some data are omitted, how can I find it and renewedly download it.  
   
-  
-I want to use `eutils` tool to download fasta files of virus. If I download these files one by one manually, I will crazy. Fortunately, these is a library named `requests` in python, which enable I to realize automatically downloading files. However, I need to analyze how to renew url before analyzing how to realize the automatical function.
-
-  
-The url of each `term` all has noly one discrepancy in the behind `term=` through observation, so the first step is extract the `Neighbor` column from original file.
-  
-`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&term=KY549147`  
-
-***
-  
-  
-And the url of `term` will generate a XML format information including the id, which can be used to download `fasta` file of virus when the id information added to url. So the next step is extract the id from XML format information. There is a library called `BeautifulSoup` can accomplish the XML format information.
-  
-`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nucleotide&rettype=fasta&id=1193117600`
-
-  
-***
-  
-Lastly, I utilise loop statement to accomplish the automatical funtion, which is the last step.   
-The work is simplified to three steps. 
-
-
 ***
   
   
@@ -119,4 +94,11 @@ for i in range(1,13051):
     except:
         pattern = re.compile(r'[A-Z]{1,2}\d{5,6}')
         undownloaded_term = undownloaded_term + re.findall(pattern, fasta_info)
+
+```
+
+# result
+Using grep command below show that there are totle 260785 data successfully downloaded but 208 data are not downloaded. And I noticed that I not use print statement. There is no any information when the program end of run.
+```bash
+grep -oP `^(>)[A-Z]{1,2}\d{5,6}`
 ```
