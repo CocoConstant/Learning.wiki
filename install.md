@@ -143,7 +143,7 @@ done
 /home/bio_kang/data/virus_data/sequence_12996.fasta
 /home/bio_kang/data/virus_data/sequence_13001.fasta
 /home/bio_kang/data/virus_data/sequence_13004.fasta
-/home/bio_kang/data/virus_data/sequence_13050.fasta  # this file should include 13 files
+/home/bio_kang/data/virus_data/sequence_13050.fasta  # this file should include 13 lines
 /home/bio_kang/data/virus_data/sequence_3210.fasta
 /home/bio_kang/data/virus_data/sequence_3307.fasta
 /home/bio_kang/data/virus_data/sequence_5224.fasta
