@@ -104,7 +104,7 @@ grep -oP `^(>)[A-Z]{1,2}\d{5,6}`
 ```
 
 I want to firstly find the file and then to find the specific data.  
-The script is designed to find the omitted data files and the `/home/bio_kang/data/virus_data/sequence_13050.fasta` file is including 13 lines. I can utilize the serial number to find the specific data.
+The script is designed to find the omitted data files and the `/home/bio_kang/data/virus_data/sequence_13050.fasta` file is including 13 lines started with '>'. I can utilize the serial number to find the specific data. Through checking, the 13050 file is integral. 
 
 ```shell
 #!/usr/bin/bash
@@ -149,3 +149,5 @@ done
 /home/bio_kang/data/virus_data/sequence_5224.fasta
 /home/bio_kang/data/virus_data/sequence_5851.fasta
 ```
+  
+Then, using these files to generate a file including omitted data number like `KJ544560` is the first step, which
