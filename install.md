@@ -102,3 +102,50 @@ Using grep command below show that there are totle 260785 data successfully down
 ```bash
 grep -oP `^(>)[A-Z]{1,2}\d{5,6}`
 ```
+
+I want to firstly find the file and then to find the specific data.  
+The script is designed to find the omitted data files and the `/home/bio_kang/data/virus_data/sequence_13050.fasta` file is including 13 lines. I can utilize the serial number to find the specific data.
+
+```shell
+#!/usr/bin/bash
+
+location=$1
+
+for fasta_file in $( ls $1/*.fasta )
+do
+	if [ $( grep -oP '^(>)[A-Z]{1,2}\d{5,6}' $fasta_file | wc -l ) -eq 20 ]
+	then
+		continue
+	else
+		echo $fasta_file
+	fi
+done
+```
+
+```
+/home/bio_kang/data/virus_data/sequence_10884.fasta
+/home/bio_kang/data/virus_data/sequence_11093.fasta
+/home/bio_kang/data/virus_data/sequence_11185.fasta
+/home/bio_kang/data/virus_data/sequence_11445.fasta
+/home/bio_kang/data/virus_data/sequence_11561.fasta
+/home/bio_kang/data/virus_data/sequence_11562.fasta
+/home/bio_kang/data/virus_data/sequence_12163.fasta
+/home/bio_kang/data/virus_data/sequence_12252.fasta
+/home/bio_kang/data/virus_data/sequence_12456.fasta
+/home/bio_kang/data/virus_data/sequence_12475.fasta
+/home/bio_kang/data/virus_data/sequence_12569.fasta
+/home/bio_kang/data/virus_data/sequence_12572.fasta
+/home/bio_kang/data/virus_data/sequence_12607.fasta
+/home/bio_kang/data/virus_data/sequence_12833.fasta
+/home/bio_kang/data/virus_data/sequence_12850.fasta
+/home/bio_kang/data/virus_data/sequence_12913.fasta
+/home/bio_kang/data/virus_data/sequence_12974.fasta
+/home/bio_kang/data/virus_data/sequence_12996.fasta
+/home/bio_kang/data/virus_data/sequence_13001.fasta
+/home/bio_kang/data/virus_data/sequence_13004.fasta
+/home/bio_kang/data/virus_data/sequence_13050.fasta  # this file should include 13 files
+/home/bio_kang/data/virus_data/sequence_3210.fasta
+/home/bio_kang/data/virus_data/sequence_3307.fasta
+/home/bio_kang/data/virus_data/sequence_5224.fasta
+/home/bio_kang/data/virus_data/sequence_5851.fasta
+```
