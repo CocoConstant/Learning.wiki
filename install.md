@@ -1,9 +1,23 @@
 > These are some records about a small program using `eutils` to install fasta files and my ideas when I confronted frustrations and challenges.
   
 # Analysis
-My original data is shown in the figure below. It consists of six columns including `Representative`, `Neighbor`, `Host`, `Selected lineage`, `Taxonomy name` and `Segment name` and two lines annotation information.
-
+Becauce there are 260993 `fasta` files need to be downloaded, I want to use `eutils` tool, that utilizes URL to download fasta files of virus, to accomplish automatically downloaded by python program. These is a library named `requests` whose function can utilize URL to get information, so it is the basic step that understanding the URL structure can be used by `eutils` is.   
   
+All E-utility calls share the same base URL: `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/`, basci downlaoding: `efetch.fcgi?db=<database>&id=<uid_list>&rettype=<retrieval_type>` and basic searching: `esearch.fcgi?db=<database>&term=<query>`. Using searching URL to get downloading required information and constructing a downloading URL including id information is the first challenge for the program.
+
+The original data consists of six columns including `Representative`, `Neighbor`, `Host`, `Selected lineage`, `Taxonomy name` and `Segment name` and two lines annotation information. I extrate `Neighbor` column is information can be seen as searching. The searching URL is shown below. `fasta` file belong to nucleotide database and the term information origins from my original data.  
+```
+https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&term=KY549147
+```
+  
+Using the searching URL to get id information constructs downloading URL like under.
+```
+https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nucleotide&rettype=fasta&id=1193117600
+``` 
+  
+However, there are some question I worried. Firstly, I don't know how to sure the integrality of each downloading data. Secondly, checking its
+
+***
 ***
   
   
