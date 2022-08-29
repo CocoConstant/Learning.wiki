@@ -1,21 +1,21 @@
 > These are some records about a small program using `eutils` to install fasta files and my ideas when I confronted frustrations and challenges.
   
 # Analysis
-Becauce there are 260993 `fasta` files need to be downloaded, I want to use `eutils` tool, that utilizes URL to download fasta files of virus, to accomplish automatically downloaded by python program. These is a library named `requests` whose function can utilize URL to get information, so it is the basic step that understanding the URL structure can be used by `eutils` is.   
+Becauce there are 260993 `fasta` sequences need to be downloaded, I want to use `eutils` tool that utilizes URL to download `fasta` files of virus, to accomplish automatically downloaded by python program. These is a library named `requests` whose function can utilize URL to get information, so it is the basic step that understands the URL structure that can be used by `eutils` is.   
   
 All E-utility calls share the same base URL: `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/`, basci downlaoding: `efetch.fcgi?db=<database>&id=<uid_list>&rettype=<retrieval_type>` and basic searching: `esearch.fcgi?db=<database>&term=<query>`. Using searching URL to get downloading required information and constructing a downloading URL including id information is the first challenge for the program.
 
-The original data consists of six columns including `Representative`, `Neighbor`, `Host`, `Selected lineage`, `Taxonomy name` and `Segment name` and two lines annotation information. I extrate `Neighbor` column is information can be seen as searching. The searching URL is shown below. `fasta` file belong to nucleotide database and the term information origins from my original data.  
+The original data consists of six columns including `Representative`, `Neighbor`, `Host`, `Selected lineage`, `Taxonomy name` and `Segment name` and two lines annotation information started with `#`. I extrate `Neighbor` column is information can be constructed searching URL. The searching URL is shown below. `fasta` file belongs to nucleotide database and the term information origins from my original data.  
 ```
 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&term=KY549147
 ```
   
-Using the searching URL to get id information constructs downloading URL like under.
+Using the searching URL to get id information so that constructs downloading URL like under.
 ```
 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nucleotide&rettype=fasta&id=1193117600
 ``` 
   
-However, there are some question I worried. Firstly, I don't know how to sure the integrality of each downloading data. Secondly, if some data are omitted, how can I find it and renewedly download it.  
+However, the second challenge is that how to check the integrality of data and I not take any measure to sure that. From August 26 to August 29, I don't have any approaches or ideas. My schoolmate, Chenchen, provided a possible approach that check the MD5 of every files, but I known few it. The third challege is how to guarantee 260993 all be downloaded
   
 ***
   
