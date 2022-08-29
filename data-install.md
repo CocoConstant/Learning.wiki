@@ -15,7 +15,7 @@ Using the searching URL to get id information so that constructs downloading URL
 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nucleotide&rettype=fasta&id=1193117600
 ``` 
   
-However, the second challenge is that how to check the integrality of data and I not take any measure to sure that. From August 26 to August 29, I don't have any approaches or ideas. My schoolmate, Chenchen, provided a possible approach that check the MD5 of every files, but I known few it. The third challege is how to guarantee 260993 all be downloaded
+However, the second challenge is that how to check the integrality of data and I not take any measure to sure that. From August 26 to August 29, I don't have any approaches or ideas. My schoolmate, Chenchen, provided a possible approach that check the MD5 of every files, but I known few it. The third challege is how to guarantee 260993 all be downloaded.
   
 ***
   
@@ -103,8 +103,8 @@ Using grep command below show that there are totle 260785 data successfully down
 grep -oP `^(>)[A-Z]{1,2}\d{5,6}`
 ```
 
-I want to firstly find the file and then to find the specific data.  
-The script is designed to find the omitted data files and the `/home/bio_kang/data/virus_data/sequence_13050.fasta` file is including 13 lines started with '>'. I can utilize the serial number to find the specific data. Through checking, the 13050 file is integral. 
+I want to firstly find the files with flaws and then to find the specific data.  
+The script is designed to find the omitted data files and the `/home/bio_kang/data/virus_data/sequence_13050.fasta` file is including 13 lines started with '>', which is right. I can utilize the serial number to find the specific data. 
 
 ```shell
 #!/usr/bin/bash
@@ -150,4 +150,6 @@ done
 /home/bio_kang/data/virus_data/sequence_5851.fasta
 ```
   
-Then, using these files to generate a file including omitted data number like `KJ544560` is the first step, which
+I intend to use the whole order number to download these files again, but primary program can't accomplish the task. Here is my another idea for ensuring all the data can be downloaded. Using `grep` command on Linux environment or regular expression in Python to match the accessions, its results contrast with raw data to get the accessions of omitted data. But, this step tentatively not is finished.(August 28)  
+ 
+There is a intersting phenomenon. Through checking, there is a special `term` extracted by me named NCBI_GENOMES, which including a 10 ids. Other `term` all just have one id and its data size total is about 1G is greatly bigger than others.   
