@@ -55,14 +55,17 @@ for i in range(10):
 And Dr.Huang suggested that make two function, one of which specially download the page information or other information and another is special to check the information whether completely download. Consequently, though I not generated a smart idea, I planed on setting a file including the url information. If current url in the file, the function will not use the url to obtain information. If not, the function will add the url to the file and use it to get information. Here is the checking function codes.
 ```python
 def check(url):
-    with open('/home/bio_kang/Learning/Python/film_project/download.csv','r+') as f: # overlop write
-        downloads = f.read().strip(',').split(',')
-        if set(downloads) > set(url):
-            return ""
-        else:
-            downloads.append(url+',')
-            f.write(downloads)
-            return url
+    with open('/home/bio_kang/Learning/Python/film_project/download.csv','r') as f: # overlop write
+        downloads = f.read().strip('\n').split('\n')
+    if set(downloads) > set(url):
+        return "False"
+    else:
+        downloads = list(set(downloads))
+        downloads.append(url)
+        with open('/home/bio_kang/Learning/Python/film_project/download.csv', 'w') as f:
+            f.write("\n".join(downloads))
+        return "True" 
+
 ```
 
 The second challenge is getting information from complex html page, which include many blank and useless information. In this step, the practice enhanced my capacity of using regular expression. 
