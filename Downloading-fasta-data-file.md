@@ -1,21 +1,27 @@
-> These are some records about a small program using `eutils` to install fasta files and my ideas when I confronted frustrations and challenges.
+> DECLARATION: THE DOCUMENT BELONGS TO PERSONAL PROPERTY, WHICH JUST PROVIDE FOR STUDYING AND REFERENCING. WITHOUT THE PERMISSION OF AUTHOR, EVERYONE CAN NOT FORWARD AND USE IT FOR COMMERCIAL PURPOSE. VIOLATING THIS DECLARATION UNDERTAKES THE CONSEQUENCE BY YOUR OWN ACCOUNT.
   
-# Analysis
-Becauce there are 260993 `fasta` sequences need to be downloaded, I want to use `eutils` tool that utilizes URL to download `fasta` files of virus, to accomplish automatically downloaded by python program. These is a library named `requests` whose function can utilize URL to get information, so it is the basic step that understands the URL structure that can be used by `eutils` is.   
-  
-All E-utility calls share the same base URL: `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/`, basci downlaoding: `efetch.fcgi?db=<database>&id=<uid_list>&rettype=<retrieval_type>` and basic searching: `esearch.fcgi?db=<database>&term=<query>`. Using searching URL to get downloading required information and constructing a downloading URL including id information is the first challenge for the program.
+There are some records about downloading data through `eutils` tool, which including experences, frustrations and questions. 
 
-The original data consists of six columns including `Representative`, `Neighbor`, `Host`, `Selected lineage`, `Taxonomy name` and `Segment name` and two lines annotation information started with `#`. I extrate `Neighbor` column is information can be constructed searching URL. The searching URL is shown below. `fasta` file belongs to nucleotide database and the term information origins from my original data.  
+Firstly, becauce there are 260993 `fasta` sequences need to be downloaded, I want to use `eutils` tool, that utilizes URL to download `fasta` files of virus, to accomplish automatically downloaded by python program. These is a library named `requests` whose function can utilize URL to get information, so it is the first step that understanding the URL structure is.   
+  
+All E-utility calls share the same base URL: `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/`  
+basci downlaoding url: `efetch.fcgi?db=<database>&id=<uid_list>&rettype=<retrieval_type>`  
+basic searching url: `esearch.fcgi?db=<database>&term=<query>`.  
+Here, the query information was downloaded but needed to filter. Using basic searching url to get information including id, and then extracted id information of it. Eventually, using id constructed a basci downloading information url to download.
+
+The original data consists of six columns including `Representative`, `Neighbor`, `Host`, `Selected lineage`, `Taxonomy name` and `Segment name` and two lines annotation information started with `#`. I extrate `Neighbor` column information can be constructed basic searching url. The fasta file is nucleotide data stored in nucleotide database, so there should be `db=nucleotide`. The basic searching url is shown below. `fasta` file belongs to nucleotide database and the term information origins from my original data.  
 ```
 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&term=KY549147
 ```
   
-Using the searching URL to get id information so that constructs downloading URL like under.
+Using the basic searching url to get id information so that constructs basic downloading url like under.
 ```
 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nucleotide&rettype=fasta&id=1193117600
 ``` 
   
-However, the second challenge is that how to check the integrality of data and I not take any measure to sure that. From August 26 to August 29, I don't have any approaches or ideas. My schoolmate, Chenchen, provided a possible approach that check the MD5 of every files, but I known few it. The third challege is how to guarantee 260993 all be downloaded.
+However, the second challenge is that how to check the integrality of data and I not take any measure to sure that. From August 26 to August 29, I don't have any approaches or ideas. My schoolmate, Chenchen, provided a possible approach that check the MD5 of every files, but I known few it.  
+  
+The third challege is how to guarantee 260993 all be downloaded. There was a strategy that extracts `term` information from each fasta file you downloaded and then compares with the raw data to get undownloaded `term`
   
 ***
   
@@ -100,7 +106,7 @@ for i in range(1,13051):
 # result
 Using grep command below show that there are totle 260785 data successfully downloaded but 208 data are not downloaded. And I noticed that I not use print statement. There is no any information when the program end of run.
 ```bash
-grep -oP `^(>)[A-Z]{1,2}\d{5,6}`
+grep -P '>(\w{1,2}\d+)' ./*.fasta | wc -l
 ```
 
 I want to firstly find the files with flaws and then to find the specific data.  
@@ -153,3 +159,5 @@ done
 I intend to use the whole order number to download these files again, but primary program can't accomplish the task. Here is my another idea for ensuring all the data can be downloaded. Using `grep` command on Linux environment or regular expression in Python to match the accessions, its results contrast with raw data to get the accessions of omitted data. But, this step tentatively not is finished.(August 28)  
  
 There is a intersting phenomenon. Through checking, there is a special `term` extracted by me named NCBI_GENOMES, which including a 10 ids. Other `term` all just have one id and its data size total is about 1G is greatly bigger than others.   
+  
+September 1st, Dr.HUANG asked me how many the downloaded sequence, I told him there are 260785 sequence had downloaded. However, I found a error or not took the repeated `term` into account. If took it into account, there should include 248779 sequence rather than 260785.
