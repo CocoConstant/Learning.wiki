@@ -1,4 +1,9 @@
-Neo4j Desktop is so diffucult for a novice with bad English. It is humiliating for peopel who take a lot of time to solve one red words that are influenced any process.
+Neo4j Desktop is so diffucult for a novice with bad English. It is incredible that I took a lot of time to do an uninfluenced question about connection.
+
+I took next step for whole film project. Adding notes information to database, I got a error:
+```
+Couldn't load the external resource at: file:/C:/Users/ouyangkang/.Neo4jDesktop/relate-data/dbmss/dbms-00982ce7-0cb6-4ee7-b15a-1bc12ac5890e/import/film_name.csv
+```
 
 ![image](https://user-images.githubusercontent.com/110228235/188072109-fb6ced90-c117-4751-9fb1-76401b01c709.png)
 
