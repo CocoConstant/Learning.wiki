@@ -1,0 +1,2 @@
+# Introduction of Machine Learning
+Machine learning is pervasive in our daily life such as automatically recommending movies, food and goods you want. Except commercial application, it applied in scientific 
