@@ -43,11 +43,26 @@ grr = pd.plotting.scatter_matrix(iris_dataframe, c=y_train, figsize=(15,15), mar
 ![image](https://user-images.githubusercontent.com/110228235/189094240-9559fec1-68ef-4c84-9e38-5feb8c2d6cc9.png)
 
 ## 2.4 Train model and test it
-
+There are many useful classification algorithm in `scikit-learn`. Here, we use k-Nearest Neighbor (KNN) algorithm but not introduct details impermanently. The k meaning is that the algorithm will consider the nearest points of new data in trained data rather than the nearst one only. Here, we just consider the nearest one.
+ 
 ```python
 from sklearn.neighbors import KNeighborsClassifier
 
 knn = KNeighborsClassifier(n_neighbors=1)
 # train model
 knn.fit(X_train, y_train)
+```
+
+We can use model to prediction after trained. We can see that the `X_new` is predited is setasa. And then we need to check the model.
+
+```python
+X_new = np.array([[5,2.9,1,0.2]])
+prediction = knn.predict(X_new)
+print(prediction)
+print(iris_dataset['target_names'][prediction])
+```
+
+```python
+test_pred = knn.predict(X_test)
+knn.score(X_test, y_test)
 ```
