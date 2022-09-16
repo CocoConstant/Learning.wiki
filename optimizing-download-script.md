@@ -1,4 +1,5 @@
-The old download script is shown below, which includes some redundant codes, invalid functions and rate-limiting steps that cause waste of time and frequent checking of the running situation. I intend to write a script that has faster speed and tidier codes than the old, with a function that automatically checks for omitted data and records it. And, my ideal script is one that can automatically go through the remaining steps and outputs what I want when I provide it with the processed data. 
+# 1.introduce background
+The old download script is shown below, which includes some redundant codes, invalid functions and rate-limiting steps such as importing `BeautifulSoup` library that cause waste of time and frequent checking of the running situation. I intend to write a script that has faster speed and tidier codes than the old, with a function that automatically checks for omitted data and records it. And, my ideal script is one that can automatically go through the remaining steps and outputs what I want when I provide it with the processed data. 
 
 ```python
 # Complete code
@@ -49,6 +50,16 @@ for i in range(1,13051):
         pattern = re.compile(r'[A-Z]{1,2}\d{5,6}')
         undownloaded_term = undownloaded_term + re.findall(pattern, fasta_info)
 ```
+# 2. process of optimization
+There are 1,023,845 sequences need to be downloaded, so dramatically enhancing the download speed is the best desirable optimization for me to do. However, there is a vital drawback that limited bandwidth. 
+
+
+
+
+
+
+
+
 
 ```bash
 cat ./*fasta > merge_16000.fasta
