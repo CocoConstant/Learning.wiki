@@ -1,4 +1,4 @@
-The old downloading script is shown below, which including some redundant codes, invalid function and rate-limiting step cause waste of time and frequently check the downloading situation. I intend to write a script 
+The old download script is shown below, which includes some redundant codes, invalid functions and rate-limiting steps that cause waste of time and frequent checking of the running situation. I intend to write a script that has faster speed and tidier codes than the old, with a function that automatically checks for omitted data and records it. And, my ideal script is one that can automatically go through the remaining steps and outputs what I want when I provide it with the processed data. 
 
 ```python
 # Complete code
