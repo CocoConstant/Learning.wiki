@@ -1,4 +1,4 @@
-There is old install script
+The old downloading script is shown below, which including some redundant codes, invalid function and rate-limiting step cause waste of time and frequently check the downloading situation. I intend to write a script 
 
 ```python
 # Complete code
@@ -48,4 +48,32 @@ for i in range(1,13051):
     except:
         pattern = re.compile(r'[A-Z]{1,2}\d{5,6}')
         undownloaded_term = undownloaded_term + re.findall(pattern, fasta_info)
+```
+
+```bash
+cat ./*fasta > merge_16000.fasta
+```
+
+```bash
+seqkit stat merge_16000.fasta
+file               format  type  num_seqs        sum_len  min_len   avg_len  max_len
+merge_16000.fasta  FASTA   DNA    320,000  9,307,671,346       57  29,086.5   32,221
+```
+
+```bash
+seqkit rmdup --by-seq --ignore-case merge_16000.fasta > merge_16000_uniq.fasta
+[INFO] 76251 duplicated records removed
+```
+
+```bash
+seqkit stat merge_16000_uniq.fasta
+file                    format  type  num_seqs        sum_len  min_len   avg_len  max_len
+merge_16000_uniq.fasta  FASTA   DNA    243,749  7,095,422,036       57  29,109.5   32,221
+```
+
+```bash
+scp merge_16000_uniq.fasta ouyangkang@192.168.61.8:/jdfssz1/ST_HEALTH/P20Z10200N0206/ouyangkang/virus_host_db
+Password:
+Verification code:
+merge_16000_uniq.fasta                                                                100% 6921MB   9.9MB/s   11:38
 ```
