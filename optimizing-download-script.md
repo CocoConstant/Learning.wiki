@@ -51,9 +51,9 @@ for i in range(1,13051):
         undownloaded_term = undownloaded_term + re.findall(pattern, fasta_info)
 ```
 # 2. process of optimization
-There are 1,023,845 sequences that need to be downloaded, so dramatically enhancing the download speed is the most desirable optimization for me to do. However, there is a vital drawback that limited bandwidth. So, making two computers to work is an available approach simultaneously for me. For script, reducing redundant codes, optimising functions and improving readability are required for this optimization.  
+There are 1,023,845 sequences that need to be downloaded, so dramatically enhancing the download speed is the most desirable optimization for me to do. However, there is a vital drawback that limited bandwidth. So, for me, having two computers working at the same time is an available approach. For script, reducing redundant codes, optimising functions and improving readability are required for this optimization.  
   
-Firstly, I optimized the download function. With the feature of downloading content chunk by chunk, the function increases 0.2-0.7s for each file including 20 sequences, which means this optimization can save 6h at least. Moreover, it is more important that I learn some konwledge about http protocol and how to use it more efficiently. Afterwards, I demonstrate optimized download function in the following code block.  
+Firstly, I optimized the download function. With the feature of downloading content chunk by chunk, the function reduces 0.2-0.7s for each file including 20 sequences, which means this optimization saves 6h at least. Moreover, it is more important that I learn some konwledge about the http protocol and how to use it more efficiently. Afterwards, I demonstrate the optimized download function in the following code block.  
 
 
 
