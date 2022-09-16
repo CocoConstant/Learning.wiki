@@ -54,7 +54,26 @@ for i in range(1,13051):
 There are 1,023,845 sequences that need to be downloaded, so dramatically enhancing the download speed is the most desirable optimization for me to do. However, there is a vital drawback that limited bandwidth. So, for me, having two computers working at the same time is an available approach. For script, reducing redundant codes, optimising functions and improving readability are required for this optimization.  
   
 Firstly, I optimized the download function. With the feature of downloading content chunk by chunk, the function reduces 0.2-0.7s for each file including 20 sequences, which means this optimization saves 6h at least. Moreover, it is more important that I learn some konwledge about the http protocol and how to use it more efficiently. Afterwards, I demonstrate the optimized download function in the following code block.  
+```python
+# get id information and fasta imformation and write info to file
+def get_url_info_id(segment,num):
 
+    # Using requests function get the id from term
+    term_url = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&api_key=6e2f58038b074d964bb8b87f43623af7b508&term=' + ",".join(segment)
+    term_info = requests.get(term_url).text
+
+    id_pattern = re.compile(r'<Id>(\d+)</Id>')
+    accession_id = re.findall(id_pattern, term_info)
+
+    # get sequencing information from id
+    fasta_url = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nucleotide&rettype=fasta&id={}&api_key=6e2f58038b074d964bb8b87f43623af7b508'.format(','.join(accession_id))
+    fasta_info = requests.get(fasta_url).text
+    with open('/home/bio_kang/Learning/bioinformatics/sequence_{}.fasta'.format(num),'wb') as f, requests.get(fasta_url,stream=True) as info:
+        for chunk in info.iter_content(chunk_size=256*1024):
+            if not chunk:
+                break
+            f.write(chunk)
+```
 
 
 
