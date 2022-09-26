@@ -1,13 +1,19 @@
-Neo4j Desktop is so diffucult for a novice with bad English. It is incredible that I took a lot of time to do an uninfluenced question about connection.
-
-I took next step for whole film project. Adding notes information to database, I got a error:
-```
-Couldn't load the external resource at: file:/C:/Users/ouyangkang/.Neo4jDesktop/relate-data/dbmss/dbms-00982ce7-0cb6-4ee7-b15a-1bc12ac5890e/import/film_name.csv
-```
-
-![image](https://user-images.githubusercontent.com/110228235/188072109-fb6ced90-c117-4751-9fb1-76401b01c709.png)
-
-
-```
-eyJhbGciOiJQUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im91eWFuZ2thbmdAZ2Vub21pY3MuY24iLCJnb29nbGVBbmFseXRpY3NJZCI6IjE5ODIxMzEyMTMuMTY2MDYzMjc0NCIsIm1peHBhbmVsSWQiOiJhdXRoMHw2MmZiNjExNGFiY2ZhNjI3MDQ3Mzc3ZjEiLCJtaXhwYW5lbFByb2plY3RJZCI6IjRiZmIyNDE0YWI5NzNjNzQxYjZmMDY3YmYwNmQ1NTc1Iiwib3JnIjoiU2hlbnpoZW4gcHJvdmluY2UgaW4gQ2hpbmEiLCJwdWIiOiJuZW80ai5jb20iLCJyZWciOiJrYW5nIE91eWFuZyIsInN1YiI6Im5lbzRqLWRlc2t0b3AiLCJleHAiOjE2OTM2Mzg2MzMsInZlciI6IioiLCJpc3MiOiJuZW80ai5jb20iLCJuYmYiOjE2NjIxMDI2MzMsImlhdCI6MTY2MjEwMjYzMywianRpIjoiNzZNMEdnQzlCIn0.06DFyz3MnAtpSxpKr23WUcjLYjjUk_B-W9hG645QY6Fcm_AEJFoQmkaFwY_JOOw2bk0t_vkudBlCLeZHRTHcEl2_ZdxxgqxIySdmoPD2Y_CF57s6yZjUL3cRecTHuIjSI4nZSDjfgBucvtqzUwTi3B_W3ZWhSvGdlKVT3_-ms3EnmAtBlmLndAicA3zH3xEuSPV3kdN9ozS7dkVjVVV8rITgfEqf8nK28i0BPwSBHiPNrJmrBY5k7EmBN7e_yKdA2Ea9-G27-Jr0OdVCPTvfPuC3D8PSqlAUB_ZeTCtnOCcD6n4QY9ODwbvfNmo_hO0RtG1V9YGRlPuFqsK0eAv27Q
-```
+14:35:44.875 [WARN] taxid 1214956 was merged into 2870366
+14:35:44.877 [WARN] taxid 1248135 was merged into 2691036
+14:35:44.893 [WARN] taxid 1523052 was merged into 2848328
+14:35:44.961 [WARN] taxid 2301498 was merged into 2709242
+14:35:44.970 [WARN] taxid 2499623 was deleted
+14:35:44.972 [WARN] taxid 2560820 was deleted
+14:35:44.975 [WARN] taxid 2509281 was merged into 2748958
+14:35:44.980 [WARN] taxid 2707651 was merged into 2848071
+14:35:44.980 [WARN] taxid 2707652 was merged into 2847049
+14:35:44.980 [WARN] taxid 2707653 was merged into 2847181
+14:35:44.989 [WARN] taxid 2734517 was deleted
+14:35:45.003 [WARN] taxid 39113 was merged into 2847087
+14:35:47.706 [WARN] taxid 132907 was merged into 2933645
+14:35:47.710 [WARN] taxid 218804 was merged into 2893490
+14:35:47.713 [WARN] taxid 323368 was merged into 101675
+14:35:47.721 [WARN] taxid 699554 was merged into 2848748
+14:35:47.722 [WARN] taxid 77234 was merged into 77230
+14:35:47.722 [WARN] taxid 77235 was merged into 2853157
+14:35:47.724 [WARN] taxid 9790 was merged into 89252
