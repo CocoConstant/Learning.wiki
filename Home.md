@@ -1,4 +1,4 @@
 Oh! the my life is short but I not.   
 Content you left is another life style.  
 Please write forever!  
-Ou yang kang is a fool!!! 
+Only kang qianqian is a fool!!! 
