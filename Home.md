@@ -1,4 +1,5 @@
-Oh! the my life is short but I not.   
-Content you left is another life style.  
-Please write forever!  
-Only kang qianqian is a fool!!! 
+YOU'RE GOINH TO THE TOP OF THIS MOUNTAIN, BROKEN LEGS AND ALL.
+
+Writing is a interesting thing, which is seen as another life form by me breaking through the limitations of life like time of life and a communication way of soul surmounting the impacts of geography and distance.
+
+KQQ BIG_IDIOT.
